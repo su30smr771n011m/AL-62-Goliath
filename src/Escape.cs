@@ -20,12 +20,13 @@ namespace Goliath {
    var box=t.gameObject.AddComponent<BoxCollider>();box.center=new Vector3(0,0,long_/2/k);box.size=new Vector3(.6f,.12f,long_)/k;
    var rb=t.gameObject.AddComponent<Rigidbody>();rb.mass=___originalMass*(last-first+1)/n;rb.maxAngularVelocity=40;rb.linearVelocity=v+axis*2;rb.angularVelocity=spin;rb.interpolation=RigidbodyInterpolation.Interpolate;rb.linearDamping=.08f;rb.angularDamping=.12f;
    // thrown off on purpose: a small charge goes off at the root of every blade, and flash and smoke travel on with the aircraft
-   if(first==0&&___aircraft.HasEjected()&&Charge){var e=Obj.Instantiate(Charge,Datum.origin);e.transform.SetPositionAndRotation(t.TransformPoint(0,0,.2f/k),Quaternion.LookRotation(axis));e.SetActive(true);e.AddComponent<Drift>().v=body?body.GetPointVelocity(t.position):Vector3.zero;
+   if(first==0&&___aircraft.HasEjected()&&Charge){var e=Obj.Instantiate(Charge,Datum.origin);foreach(var g in e.GetComponentsInChildren<SetGlobalParticles>(true))Obj.DestroyImmediate(g);   // this one would pin the smoke to the world a frame later
+    e.transform.SetPositionAndRotation(t.TransformPoint(0,0,.2f/k),Quaternion.LookRotation(axis));e.SetActive(true);e.AddComponent<Drift>().v=body?body.GetPointVelocity(t.position):Vector3.zero;
     e.transform.localScale=Vector3.one*.17f;foreach(var p in e.GetComponentsInChildren<ParticleSystem>(true)){p.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);var m=p.main;m.simulationSpace=ParticleSystemSimulationSpace.Local;m.scalingMode=ParticleSystemScalingMode.Hierarchy;m.startLifetimeMultiplier*=.45f;p.Play();}foreach(var l in e.GetComponentsInChildren<Light>(true))l.range*=.3f;if(Time.time-bang>.05f){bang=Time.time;foreach(var r in e.GetComponents<RandomSound>())r.Play();}Obj.Destroy(e,8);}
    Obj.Destroy(t.gameObject,30);return false;}
  }
- /// A puff that travels on with the speed of the aircraft.
- sealed class Drift:MonoBehaviour {public Vector3 v;void Update(){transform.position+=v*Time.deltaTime;v*=Mathf.Exp(-.2f*Time.deltaTime);}}
+ /// A puff that leaves with the speed of the aircraft and then slows down faster than it does.
+ sealed class Drift:MonoBehaviour {public Vector3 v;void Update(){transform.position+=v*Time.deltaTime;v*=Mathf.Exp(-1.1f*Time.deltaTime);}}
  /// The way out of the AL-62: the glass over the head goes first, then a small rocket climbs a rail behind the seat, pulls its line tight and drags the man out after it by his harness, stretched out and through the middle of the hatch. The seat stays where it is: with knees and seat pan nobody fits through.
  sealed class Tractor:MonoBehaviour {
   /// The game lets everyone climb out who is slower than 10 m/s. In the air that is a fall, so there the seats are used at any speed; standing on its wheels the crew still walks away.

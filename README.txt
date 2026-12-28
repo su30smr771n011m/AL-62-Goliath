@@ -1,4 +1,4 @@
-AL-62 Goliath 1.0.0
+AL-62 Goliath 1.0.1
 For Nuclear Option 0.35.4, Windows x64
 RValeWorks
 

@@ -7,7 +7,7 @@ Copyright (c) 2026 RValeWorks for original artwork. All rights reserved.
 ## In the package: our own work
 
 - **Shapes:** tandem cockpit with doors, windows, frames and side walls, new parts of the nose, upper hull, wing, flaps, fins, flare pods, third intake, inner structure, 35 mm chin gun with its mount, sight under the chin, what is behind the nose, mast radar and the collision shapes. The barrel of the chin gun comes from RValeWorks' own T9K45.
-- **Paint:** the camouflage colours, weathering, numbers and lettering for the whole aircraft, the complete sheets of our own parts, the cockpit front and the side intakes, and all damage sheets.
+- **Paint:** the camouflage colours, weathering, numbers and lettering for the whole aircraft, the complete sheets of our own parts, the cockpit front and the grilles of the side intakes, and all damage sheets.
 - **Drawings:** cockpit pages, damage picture and icons.
 - **Lists** (`AL62.mesh`, `paint.bin`): which parts of the installed game the mod uses, and where it moves, cuts and paints them. They hold numbers of points and triangles and our changes, not the parts themselves.
 

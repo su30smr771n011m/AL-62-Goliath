@@ -2,7 +2,7 @@
 
 The AL-62 is the attack version of RValeWorks’ Goliath helicopter for Nuclear Option. It adds an armoured tandem cockpit with ejection seats, a 35 mm chin gun and ten wing pylons while keeping a cargo hold for vehicles up to 40 tonnes.
 
-[Download AL-62 Goliath 1.0.0](https://github.com/su30smr771n011m/AL-62-Goliath/releases/latest) for Nuclear Option 0.35.4 on Windows x64 with BepInEx 5.
+[Download AL-62 Goliath 1.0.1](https://github.com/su30smr771n011m/AL-62-Goliath/releases/latest) for Nuclear Option 0.35.4 on Windows x64 with BepInEx 5.
 
 ## Installation
 
